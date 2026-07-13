@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Clean Home - Weekend Washroom Planner</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background overlay elements for glowing effect -->
+    <div class="glow-bg">
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>PRIME CLEAN HOME</h1>
+                    <p class="subtitle">Weekend Washroom Duty Coordinator</p>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="global-progress-card">
+                    <div class="progress-info">
+                        <span class="progress-label">Weekend Completion</span>
+                        <span class="progress-percent" id="global-progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="global-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                
+                <button class="settings-btn" id="open-settings-btn" title="Rewards & Configurations">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero-banner">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-badge">WEEKEND MISSION</span>
+                <h2>Sparkling Clean Washroom Challenge</h2>
+                <p>Teamwork makes the dream work! Divide tasks, clean the zones, earn points, and keep our family home fresh and hygienic. Saturday & Sunday routines inside.</p>
+                <div class="hero-actions">
+                    <button class="hero-btn active" id="view-saturday-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Saturday Routine
+                    </button>
+                    <button class="hero-btn" id="view-sunday-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Sunday Routine
+                    </button>
+                </div>
+            </div>
+            <div class="hero-quick-status">
+                <div class="status-metric">
+                    <span class="metric-val" id="sat-status-badge">0/6</span>
+                    <span class="metric-lbl">Sat Chores</span>
+                </div>
+                <div class="status-metric-divider"></div>
+                <div class="status-metric">
+                    <span class="metric-val" id="sun-status-badge">0/6</span>
+                    <span class="metric-lbl">Sun Chores</span>
+                </div>
+                <div class="status-metric-divider"></div>
+                <div class="status-metric">
+                    <span class="metric-val text-success" id="active-cleaner">None</span>
+                    <span class="metric-lbl">Chore Leader</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <main class="main-grid">
+            
+            <!-- Left Column: Family & Leaderboard -->
+            <section class="grid-left">
+                <!-- Family Roster Card -->
+                <div class="dashboard-card family-roster-card">
+                    <div class="card-header">
+                        <div class="card-title-icon text-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3>Family Crew</h3>
+                    </div>
+                    
+                    <div class="family-members-list" id="family-members-list">
+                        <!-- Dynamic content injected here by JS -->
+                    </div>
+                </div>
+
+                <!-- Score Leaderboard Card -->
+                <div class="dashboard-card leaderboard-card">
+                    <div class="card-header">
+                        <div class="card-title-icon text-accent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                <path d="M4 22h16"/>
+                                <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/>
+                                <path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/>
+                            </svg>
+                        </div>
+                        <h3>Weekly Leaderboard</h3>
+                    </div>
+                    
+                    <div class="leaderboard-list" id="leaderboard-list">
+                        <!-- Dynamic leaderboard ranks injected here by JS -->
+                    </div>
+                </div>
+                
+                <!-- Quick Sound Control -->
+                <div class="dashboard-card audio-control-card">
+                    <div class="audio-control-flex">
+                        <div class="audio-info">
+                            <h4>Dynamic Sound FX</h4>
+                            <p>Play chimes upon task completion</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Family Suggestion Box -->
+                <div class="dashboard-card suggestion-box-card mt-4">
+                    <div class="card-header">
+                        <div class="card-title-icon text-success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <h3>Family Suggestion Box</h3>
+                    </div>
+                    <form id="suggestion-form" class="suggestion-form">
+                        <p class="suggestion-text">Have feedback or chore ideas? Send them directly to <strong>homeprimeclean@gmail.com</strong>.</p>
+                        <div class="form-group">
+                            <select id="suggestion-member" required>
+                                <option value="" disabled selected>Who is sending?</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="suggestion-message" class="form-control" rows="3" placeholder="Type your suggestion here..." required style="resize: none;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100" id="send-suggestion-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            Submit Suggestion
+                        </button>
+                    </form>
+                    <div id="suggestion-success-msg" class="suggestion-success-msg" style="display: none;">
+                        <span>✓ Message sent to homeprimeclean@gmail.com!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Chore Schedule & Filters -->
+            <section class="grid-right">
+                <div class="dashboard-card chores-card">
+                    <div class="chores-header">
+                        <div class="chores-title">
+                            <h3 id="current-day-title">Saturday Chores</h3>
+                            <p id="current-day-subtitle">Clean tasks assigned for Saturday</p>
+                        </div>
+                        <div class="chores-actions">
+                            <button class="btn btn-secondary btn-sm" id="open-rotator-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                                </svg>
+                                Spin Auto-Assign
+                            </button>
+                            <button class="btn btn-primary btn-sm" id="add-task-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Chore
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Rotation Banner -->
+                    <div class="rotation-banner">
+                        <div class="rotation-info-flex">
+                            <span class="rotation-status-dot"></span>
+                            <div class="rotation-text-details">
+                                <span class="rotation-sub">Current Weekend Rotation</span>
+                                <h4 id="rotation-active-team" class="rotation-title">Parents' Turn (Dad & Mom)</h4>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="toggle-rotation-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                            </svg>
+                            Swap Week
+                        </button>
+                    </div>
+
+                    <!-- Zone Filters -->
+                    <div class="zone-filters">
+                        <button class="filter-chip active" data-filter="all">All Zones</button>
+                        <button class="filter-chip" data-filter="toilet">🚽 Toilet Zone</button>
+                        <button class="filter-chip" data-filter="shower">🚿 Shower & Tub</button>
+                        <button class="filter-chip" data-filter="sink">🚰 Sink & Mirror</button>
+                    </div>
+
+                    <!-- Chore List Grid -->
+                    <div class="chore-list" id="chore-list">
+                        <!-- Dynamic list items injected here by JS -->
+                    </div>
+                </div>
+
+                <!-- Active Chemistry Timer Widget -->
+                <div class="dashboard-card timer-card">
+                    <div class="card-header">
+                        <div class="card-title-icon text-warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3>Washroom Cleaning Timers</h3>
+                    </div>
+                    
+                    <div class="timers-container">
+                        <!-- Dynamic active timers or default selections -->
+                        <div class="timer-item" data-timer-type="toilet">
+                            <div class="timer-details">
+                                <h5>Toilet Sanitizer Soak</h5>
+                                <p>Let cleaner sit inside the bowl for max disinfection (10 min recommended).</p>
+                                <div class="timer-progress-bar">
+                                    <div class="timer-progress-fill" id="toilet-timer-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="timer-controls">
+                                <span class="timer-clock" id="toilet-timer-clock">10:00</span>
+                                <button class="timer-btn btn-success" id="toilet-timer-start-btn">Start</button>
+                                <button class="timer-btn btn-danger" id="toilet-timer-reset-btn" disabled>Reset</button>
+                            </div>
+                        </div>
+
+                        <div class="timer-item" data-timer-type="shower">
+                            <div class="timer-details">
+                                <h5>Shower Grout Descaling</h5>
+                                <p>Allow soap scum/grout cleaner to penetrate tile walls (5 min recommended).</p>
+                                <div class="timer-progress-bar">
+                                    <div class="timer-progress-fill" id="shower-timer-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="timer-controls">
+                                <span class="timer-clock" id="shower-timer-clock">05:00</span>
+                                <button class="timer-btn btn-success" id="shower-timer-start-btn">Start</button>
+                                <button class="timer-btn btn-danger" id="shower-timer-reset-btn" disabled>Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Clean-Pro Academy: Step-by-Step Interactive Guides -->
+        <section class="academy-section">
+            <div class="academy-header">
+                <h2>🧼 Washroom Clean-Pro Academy</h2>
+                <p>Learn the best strategies to clean faster, safer, and achieve a professional sparkling finish.</p>
+            </div>
+            
+            <div class="academy-grid">
+                <!-- Guide Card 1 -->
+                <div class="academy-card">
+                    <div class="academy-icon">🚽</div>
+                    <h4>Toilet Zone Mastery</h4>
+                    <ul class="academy-steps">
+                        <li><strong>Step 1:</strong> Apply sanitizing cleaner around the inner rim and let sit (use the timer!).</li>
+                        <li><strong>Step 2:</strong> Wipe down outer tank, lid, seat, and base with disinfectant spray & paper towel.</li>
+                        <li><strong>Step 3:</strong> Scrub the interior thoroughly with a toilet brush, then flush.</li>
+                        <li><strong>Safety Tip:</strong> Wear gloves! Never mix bleach with acidic cleaners (creates toxic gas).</li>
+                    </ul>
+                </div>
+
+                <!-- Guide Card 2 -->
+                <div class="academy-card">
+                    <div class="academy-icon">🚰</div>
+                    <h4>Sink & Faucet Sparkle</h4>
+                    <ul class="academy-steps">
+                        <li><strong>Step 1:</strong> Spray mirror with glass cleaner; wipe in an S-pattern using a microfibre cloth.</li>
+                        <li><strong>Step 2:</strong> Scrub the sink basin and around the drain with a soft brush and non-abrasive scrub.</li>
+                        <li><strong>Step 3:</strong> Polish the metal faucets with a dry cloth to prevent water spots and add shine.</li>
+                        <li><strong>Pro Tip:</strong> An old toothbrush is perfect for scrubbing narrow crevices around handles!</li>
+                    </ul>
+                </div>
+
+                <!-- Guide Card 3 -->
+                <div class="academy-card">
+                    <div class="academy-icon">🚿</div>
+                    <h4>Shower & Tub Deep-Clean</h4>
+                    <ul class="academy-steps">
+                        <li><strong>Step 1:</strong> Spray descaling spray over tiles, tub, and shower screen (use the grout timer!).</li>
+                        <li><strong>Step 2:</strong> Scrub grout lines with a stiff brush to remove mold and mildew build-up.</li>
+                        <li><strong>Step 3:</strong> Squeegee glass screens and rinse tiles with hot water from the showerhead.</li>
+                        <li><strong>Pro Tip:</strong> Squeegee glass after every shower to prevent soap scum and lime scale.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 PRIME CLEAN HOME. Created for our family of four. Clean together, live healthier.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL: Edit Family Member -->
+    <div class="modal-overlay" id="edit-member-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Family Member</h3>
+                <button class="modal-close-btn" id="close-edit-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-member-index">
+                <div class="form-group">
+                    <label for="edit-member-name">Member Name</label>
+                    <input type="text" id="edit-member-name" placeholder="Enter name..." autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Choose Avatar Icon</label>
+                    <div class="avatar-picker-grid">
+                        <span class="avatar-opt" data-avatar="👨">👨 (Dad)</span>
+                        <span class="avatar-opt" data-avatar="👩">👩 (Mom)</span>
+                        <span class="avatar-opt" data-avatar="👦">👦 (Son 1)</span>
+                        <span class="avatar-opt" data-avatar="🧒">🧒 (Son 2)</span>
+                        <span class="avatar-opt" data-avatar="🦸‍♂️">🦸‍♂️ (Hero)</span>
+                        <span class="avatar-opt" data-avatar="🥷">🥷 (Ninja)</span>
+                        <span class="avatar-opt" data-avatar="🧼">🧼 (Soap)</span>
+                        <span class="avatar-opt" data-avatar="👑">👑 (King)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-member-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Custom Chore -->
+    <div class="modal-overlay" id="add-task-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Add Custom Chore</h3>
+                <button class="modal-close-btn" id="close-add-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-task-name">Chore Name</label>
+                    <input type="text" id="new-task-name" placeholder="e.g. Clean the ventilation fan..." autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="new-task-zone">Washroom Zone</label>
+                    <select id="new-task-zone">
+                        <option value="toilet">🚽 Toilet Zone</option>
+                        <option value="shower">🚿 Shower & Tub</option>
+                        <option value="sink">🚰 Sink & Mirror</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-task-day">Day Assigned</label>
+                    <select id="new-task-day">
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-task-xp">Difficulty / Points (XP)</label>
+                    <select id="new-task-xp">
+                        <option value="10">Easy (10 XP)</option>
+                        <option value="20" selected>Medium (20 XP)</option>
+                        <option value="30">Hard (30 XP)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-task-assignee">Assign To</label>
+                    <select id="new-task-assignee">
+                        <!-- Dynamic options loaded by JS -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-add-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-task-btn">Add Chore</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Auto-Assign Rotation Wheel -->
+    <div class="modal-overlay" id="rotator-modal">
+        <div class="modal-card modal-card-wide">
+            <div class="modal-header">
+                <h3>Chore Wheel of Fortune</h3>
+                <button class="modal-close-btn" id="close-rotator-modal">&times;</button>
+            </div>
+            <div class="modal-body rotator-modal-body">
+                <div class="rotator-wheel-container">
+                    <div class="wheel-pointer">▼</div>
+                    <canvas id="wheel-canvas" width="360" height="360"></canvas>
+                    <button class="spin-wheel-btn" id="spin-wheel-btn">SPIN!</button>
+                </div>
+                <div class="rotator-info">
+                    <h4>Fair-Play Chore Spinner</h4>
+                    <p>Don't want to argue about who cleans the toilet this weekend? Let the Wheel decide!</p>
+                    <div class="rotator-step-1">
+                        <label for="rotate-task-select">Select Chore to Assign:</label>
+                        <select id="rotate-task-select" class="form-control">
+                            <!-- Dynamic pending tasks loaded by JS -->
+                        </select>
+                    </div>
+                    <div class="spin-result-box" id="spin-result-box">
+                        Select a chore, then click SPIN to allocate!
+                    </div>
+                    <div class="rotator-actions">
+                        <button class="btn btn-secondary" id="auto-assign-all-btn">Auto-Assign All Chores</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Settings, Rewards & Config -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-card modal-card-wide">
+            <div class="modal-header">
+                <h3>Family Configurations & Rewards</h3>
+                <button class="modal-close-btn" id="close-settings-modal">&times;</button>
+            </div>
+            <div class="modal-body settings-modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab-btn active" data-settings-tab="rewards">🎁 Chore Rewards</button>
+                    <button class="settings-tab-btn" data-settings-tab="danger">⚠️ Reset Operations</button>
+                </div>
+                
+                <!-- Tab content: Rewards -->
+                <div class="settings-tab-content active" id="settings-tab-rewards">
+                    <h4>Reward Store</h4>
+                    <p>Redeem family chore points (XP) for custom household perks. Keep the kids motivated!</p>
+                    <div class="rewards-grid" id="rewards-list">
+                        <!-- Dynamic rewards list -->
+                    </div>
+                    <div class="add-reward-form">
+                        <h5>Add Custom Reward</h5>
+                        <div class="add-reward-inputs">
+                            <input type="text" id="new-reward-title" placeholder="e.g. 1 hour of video games..." class="form-control">
+                            <input type="number" id="new-reward-cost" placeholder="Points Cost (e.g. 50)" class="form-control">
+                            <button class="btn btn-primary" id="add-reward-btn">Add Reward</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab content: Danger Zone -->
+                <div class="settings-tab-content" id="settings-tab-danger">
+                    <div class="danger-zone-box">
+                        <h4>Reset Weekend Progress</h4>
+                        <p>This will reset all task completion statuses, clear current weekend points, and start a fresh week. The family member configurations and custom rewards will remain.</p>
+                        <button class="btn btn-danger" id="reset-progress-btn">Reset Completion & Points</button>
+                    </div>
+                    
+                    <div class="danger-zone-box mt-4">
+                        <h4>Factory Reset Application</h4>
+                        <p>This will erase all custom tasks, custom rewards, edited names, and restore the initial default family setup and scheduler. This cannot be undone.</p>
+                        <button class="btn btn-danger" id="factory-reset-btn">Full Factory Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML5 Audio Chime Generation (Fallbacks for AudioContext) -->
+    <!-- Confetti canvas overlay -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
